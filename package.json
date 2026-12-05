@@ -1,0 +1,19 @@
+{
+  "name": "line-oa-webchat-assignment",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@line-oa/web & npm run dev --workspace=@line-oa/api & wait",
+    "dev:web": "npm run dev --workspace=@line-oa/web",
+    "dev:api": "npm run dev --workspace=@line-oa/api",
+    "build": "npm run build --workspaces",
+    "start:web": "npm run start --workspace=@line-oa/web",
+    "start:api": "npm run start --workspace=@line-oa/api",
+    "start": "npm run start --workspace=@line-oa/web & npm run start --workspace=@line-oa/api & wait",
+    "typecheck": "npm run typecheck --workspaces",
+    "lint": "npm run lint --workspaces"
+  }
+}
