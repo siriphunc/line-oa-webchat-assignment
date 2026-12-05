@@ -5,6 +5,9 @@
   "workspaces": [
     "apps/*"
   ],
+  "overrides": {
+    "postcss": "8.5.34"
+  },
   "scripts": {
     "dev": "npm run dev --workspace=@line-oa/web & npm run dev --workspace=@line-oa/api & wait",
     "dev:web": "npm run dev --workspace=@line-oa/web",
@@ -14,6 +17,9 @@
     "start:api": "npm run start --workspace=@line-oa/api",
     "start": "npm run start --workspace=@line-oa/web & npm run start --workspace=@line-oa/api & wait",
     "typecheck": "npm run typecheck --workspaces",
-    "lint": "npm run lint --workspaces"
+    "lint": "npm run lint --workspaces",
+    "test:api": "npm run test --workspace=@line-oa/api",
+    "test:web": "npm run test --workspace=@line-oa/web",
+    "test": "npm run test --workspaces"
   }
 }

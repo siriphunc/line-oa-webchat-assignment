@@ -1,14 +1,15 @@
-import cors from "cors";
-import express from "express";
+import "dotenv/config";
+import { createApiApp } from "./app.js";
+import { LineMessagingApi } from "./lib/line-messaging-api.js";
+import { SupabaseChatRepository } from "./services/chat-repository.js";
 
-const app = express();
 const port = Number(process.env.PORT ?? 4000);
 
-app.use(cors({ origin: process.env.WEB_ORIGIN ?? "http://localhost:3000" }));
-app.use(express.json());
-
-app.get("/health", (_request, response) => {
-  response.json({ status: "ok", service: "line-oa-api" });
+const app = createApiApp({
+  lineApi: new LineMessagingApi(process.env.LINE_CHANNEL_ACCESS_TOKEN),
+  repository: new SupabaseChatRepository(),
+  channelSecret: process.env.LINE_CHANNEL_SECRET,
+  adminApiKey: process.env.ADMIN_API_KEY,
 });
 
 app.listen(port, () => {
