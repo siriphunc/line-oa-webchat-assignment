@@ -10,12 +10,12 @@ Deploy this workspace as a separate Vercel project:
 | --- | --- |
 | Root Directory | `apps/api` |
 | Framework Preset | Auto-detect Express |
-| Build Command | Leave at Vercel's default (no override) |
+| Build Command | Leave at Vercel's default (remove the current `npm run build` override) |
 | Output Directory | Leave at Vercel's default (no override) |
 | Install Command | Leave at Vercel's default so it uses the repository npm workspace lockfile |
 | Start Command | Not used for Vercel Functions; leave unset |
 
-Vercel detects `src/index.ts` as the Express entry point. It exports the Express app as the default export for the Node.js Function. Vercel sends requests to that app, and Express matches the original request paths (`/health`, `/webhook`, `/conversations`, and `/messages/send`); no catch-all rewrite is needed. `src/create-app.ts` only exports the app factory and is deliberately not named as a Vercel entry point.
+Vercel detects `src/index.ts` as the Express entry point. That file imports and instantiates Express directly, registers the existing routes, and exports the Express app as the default export for the Node.js Function. Vercel sends requests to that app, and Express matches the original request paths (`/health`, `/webhook`, `/conversations`, and `/messages/send`); no catch-all rewrite or `vercel.json` is needed. `src/create-app.ts` contains the reusable route setup and is deliberately not named as a Vercel entry point.
 
 The `PORT` variable and `app.listen()` are used only by local `npm run dev:api` / `npm run start:api` scripts. On Vercel, the platform invokes the exported app directly.
 
