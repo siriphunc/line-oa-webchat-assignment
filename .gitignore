@@ -1,8 +1,29 @@
-node_modules
-.next
-dist
-coverage
+# Dependencies
+node_modules/
+
+# Build outputs
+.next/
+dist/
+coverage/
+
+# Environment variables
 .env
 .env.*
 !.env.example
-pnpm-debug.log
+
+# Supabase
+supabase/.temp/
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+
+# OS files
+.DS_Store
+# TypeScript incremental build metadata
+*.tsbuildinfo
+
+# TypeScript incremental build metadata
+*.tsbuildinfo

@@ -1,12 +1,20 @@
-export default function Home() {
-  return (
-    <main className="page">
-      <section className="card" aria-labelledby="welcome-title">
-        <span className="eyebrow">LINE Official Account</span>
-        <h1 id="welcome-title">Web Chat</h1>
-        <p>Your chat workspace is ready to build.</p>
-        <div className="status"><span className="status-dot" /> Frontend is running</div>
-      </section>
-    </main>
-  );
+import { redirect } from "next/navigation";
+import InboxClient from "./inbox-client";
+import { getAdminAccess } from "@/lib/auth/admin";
+
+export const dynamic = "force-dynamic";
+
+export default async function HomePage() {
+  const access = await getAdminAccess();
+  if (!access.allowed) {
+    if (access.status === 503) {
+      const message = access.reason === "configuration"
+        ? "Admin authentication is not configured. Check the web server environment."
+        : "Authentication service is temporarily unavailable.";
+      return <main className="auth-unavailable" role="alert">{message}</main>;
+    }
+    redirect(access.status === 403 ? "/login?error=unauthorized" : "/login");
+  }
+
+  return <InboxClient adminLabel={access.user.email ?? "Admin"} />;
 }
