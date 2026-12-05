@@ -4,7 +4,7 @@ import { once } from "node:events";
 import { afterEach, describe, it } from "node:test";
 import type { AddressInfo } from "node:net";
 import type { Express } from "express";
-import { createApiApp } from "../src/app.js";
+import { createApiApp } from "../src/create-app.js";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { ChatRepositoryError, SupabaseChatRepository, type ChatRepository } from "../src/services/chat-repository.js";
 import { LineMessagingApi } from "../src/lib/line-messaging-api.js";
@@ -133,6 +133,20 @@ describe("LINE Messaging API integration", () => {
     assert.equal(verifyLineSignature(rawBody, valid, channelSecret), true);
     assert.equal(verifyLineSignature(rawBody, `${valid.slice(0, -2)}xx`, channelSecret), false);
     assert.equal(verifyLineSignature(rawBody, undefined, channelSecret), false);
+  });
+
+  it("serves the unauthenticated health endpoint", async () => {
+    const app = createApiApp({
+      lineApi: new LineMessagingApi(undefined, profileAndPushFetch()),
+      repository: new MemoryRepository(),
+      channelSecret: undefined,
+      adminApiKey: undefined,
+    });
+    await startApp(app);
+
+    const response = await fetch(`${baseUrl}/health`);
+    assert.equal(response.status, 200);
+    assert.deepEqual(await response.json(), { status: "ok", service: "line-oa-api" });
   });
 
   it("rejects an invalid signature without processing or making LINE calls", async () => {
