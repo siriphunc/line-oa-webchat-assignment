@@ -1,5 +1,5 @@
 import cors from "cors";
-import express, { type Request, type Response } from "express";
+import express, { type Express, type Request, type Response } from "express";
 import { timingSafeEqual } from "node:crypto";
 import { LineApiError, LineMessagingApi } from "./lib/line-messaging-api.js";
 import { verifyLineSignature } from "./lib/webhook-signature.js";
@@ -21,8 +21,14 @@ type WebhookEvent = {
 
 const uuidPattern = /^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i;
 
-export function createApiApp({ lineApi, repository, channelSecret, adminApiKey }: ApiDependencies) {
-  const app = express();
+export function createApiApp(dependencies: ApiDependencies): Express {
+  return configureApiApp(express(), dependencies);
+}
+
+export function configureApiApp(
+  app: Express,
+  { lineApi, repository, channelSecret, adminApiKey }: ApiDependencies,
+): Express {
 
   app.use(cors({ origin: process.env.WEB_ORIGIN ?? "http://localhost:3000" }));
 

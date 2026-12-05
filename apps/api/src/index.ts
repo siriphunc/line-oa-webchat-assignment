@@ -1,9 +1,12 @@
 import "dotenv/config";
-import { createApiApp } from "./create-app.js";
+import express from "express";
+import { configureApiApp } from "./create-app.js";
 import { LineMessagingApi } from "./lib/line-messaging-api.js";
 import { SupabaseChatRepository } from "./services/chat-repository.js";
 
-const app = createApiApp({
+const app = express();
+
+configureApiApp(app, {
   lineApi: new LineMessagingApi(process.env.LINE_CHANNEL_ACCESS_TOKEN),
   repository: new SupabaseChatRepository(),
   channelSecret: process.env.LINE_CHANNEL_SECRET,
